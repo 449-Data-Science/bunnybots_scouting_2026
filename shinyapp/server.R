@@ -8,21 +8,68 @@ function(input, output, session) {
     })
     
     output$carrots <- renderPlot({
-        individual_carrots_graph(team_selected = input$team_selected)
+        individual_carrots_graph(data, input$team_selected)
     })
     output$cakes <- renderPlot({
-        individual_cakes_graph(team_selected = input$team_selected)
+        individual_cakes_graph(data, input$team_selected)
+    })
+    output$problems <- renderPlot({
+    individual_problems_graph(data, input$team_selected)
     })
     output$intake <- renderPlot({
-        individual_intake_graph(team_selected = input$team_selected)
+        individual_intake_graph(data, input$team_selected)
     })
     output$driver_rating <- renderPlot({
-        individual_driver_rating_graph(team_selected = input$team_selected)
+        individual_driver_rating_graph(data, input$team_selected)
     })
     output$tot_score <- renderPlot({
-        total_score()
+        total_score(data)
     })
     output$scout_times <- renderPlot({
-        scouting_times_graph()
+        scouting_times_graph(data)
+    })
+    output$oven_carrots_value <- renderText({
+        oven_carrots <- data |> 
+            filter(team == input$team_selected) |> 
+            summarise(total_oven = round((mean(tele_carrots_oven) + mean(auto_oven)), digits = 1)) |>
+            pull(total_oven)
+        
+        return(oven_carrots)
+    })
+    
+    output$oven_cakes_value <- renderText({
+        oven_cakes <- data |> 
+            filter(team == input$team_selected) |> 
+            summarise(total_cake_oven = round(mean(tele_cakes_oven), digits = 1)) |>
+            pull(total_cake_oven)
+        
+        return(oven_cakes)
+    })
+    
+    output$points_value <- renderText({
+        points <- data |> 
+            filter(team == input$team_selected) |>
+            summarise(total_points = round(mean(
+                    auto_pantry * 4 +
+                    auto_oven * 2 + 
+                    park * 2 + 
+                    parked_carrots + 
+                    parked_cakes * 3 + 
+                    tele_cakes_l1 * 8 + 
+                    tele_cakes_l2 * 10 + 
+                    tele_cakes_l3 * 12 + 
+                    tele_carrots_l1 * 3 + 
+                    tele_carrots_l2 * 4 + 
+                    tele_carrots_l3 * 5 + 
+                    tele_carrots_oven * 2), digits = 1), 
+                    na.rm = TRUE
+            ) |>
+            pull(total_points)
+        
+        return(as.character(points))
+    })
+    
+    output$endgame_pieces <- renderPlot({
+        individual_endgame_carrots_graph(data, input$team_selected)
     })
 }
