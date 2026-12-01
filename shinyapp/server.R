@@ -16,6 +16,9 @@ function(input, output, session) {
     output$problems <- renderPlot({
     individual_problems_graph(data, input$team_selected)
     })
+    output$defense <- renderPlot({
+        individual_defense_graph(data, input$team_selected)
+    })
     output$intake <- renderPlot({
         individual_intake_graph(data, input$team_selected)
     })

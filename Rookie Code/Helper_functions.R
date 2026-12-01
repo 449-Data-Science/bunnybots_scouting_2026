@@ -1,5 +1,4 @@
-#Problems multiple
-#dedfence multiple
+#defence multiple
 #Defense
 #Logo(Make Nico Do This)
 #Yap per comment(use nchar function)
@@ -15,42 +14,42 @@
 #Auto Scoring Locations
 #W/L ratio (Make it work somehow)
 #Endgame carrots/Cakes held
+#make cards work(make nico do this)
 
 library(tidyverse)
 library(ggplot2)
 
 individual_carrots_graph <- function(raw,team_selected) {
     data <- raw |>
-        filter(team == team_selected) |>
+        filter(team %in% team_selected) |>
         group_by(team) |>
         summarize(
             tele_carrots_l1 = mean(tele_carrots_l1, na.rm = TRUE), 
             tele_carrots_l2 = mean(tele_carrots_l2, na.rm = TRUE), 
-            tele_carrots_l3 = mean(tele_carrots_l3, na.rm = TRUE),
-            tele_carrots_oven = mean(tele_carrots_oven, na.rm = TRUE),
+            tele_carrots_l3 = mean(tele_carrots_l3, na.rm = TRUE)
         ) |> 
         pivot_longer(cols = c(tele_carrots_l1, tele_carrots_l2, tele_carrots_l3), names_to = "Locations", values_to = "Carrots")
     
     ggplot(
         data = data,
-        mapping = aes(x = Locations, y = Carrots, color = Locations, fill = Locations),
+        mapping = aes(x = factor(team), y = Carrots, color = Locations, fill = Locations)
     ) +
-        geom_bar(stat = "identity") +
-        theme_bw()
+    geom_bar(stat = "identity") +
+    theme_bw()
 }
 
 individual_problems_graph <- function(raw,team_selected) {
     data <- raw |>
-        filter(team == team_selected) |>
+        filter(team %in% team_selected) |>
         group_by(team) |>
         summarize(
-            `No Show` = sum(str_detect(problems, "No Show"), na.rm = FALSE),
-            `No Problems` = sum(str_detect(problems,"No Problems"), na.rm = FALSE),
-            `Died` = sum(str_detect(problems,"Died"), na.rm = FALSE),
-            `A-Stop` = sum(str_detect(problems,"A-Stop"), na.rm = FALSE),
-            `Browned Out` = sum(str_detect(problems,"Browned out"), na.rm = FALSE),
-            `E-Stop` = sum(str_detect(problems,"E-Stop"), na.rm = FALSE),
-            `Parts Fell Off` = sum(str_detect(problems,"Parts Fell Off"), na.rm = FALSE)
+            `No Show` = sum(grepl(1, as.character(problems)), na.rm = FALSE),
+            `No Problems` = sum(grepl(2, as.character(problems)), na.rm = FALSE),
+            `Died` = sum(grepl(3, as.character(problems)), na.rm = FALSE),
+            `A-Stop` = sum(grepl(4, as.character(problems)), na.rm = FALSE),
+            `Browned Out` = sum(grepl(5, as.character(problems)), na.rm = FALSE),
+            `E-Stop` = sum(grepl(6, as.character(problems)), na.rm = FALSE),
+            `Parts Fell Off` = sum(grepl(7, as.character(problems)), na.rm = FALSE)
         ) |> 
         pivot_longer(
             cols = c(
@@ -60,7 +59,32 @@ individual_problems_graph <- function(raw,team_selected) {
                 )
     ggplot(
         data = data,
-        mapping = aes(y = Problems, x = Count, color = Problems, fill = Problems),
+        mapping = aes(y = Count, x = factor(team), color = Problems, fill = Problems),
+    ) +
+        geom_bar(stat = "identity") +
+        theme_bw()
+}
+
+individual_defense_graph <- function(raw,team_selected) {
+    data <- raw |>
+        filter(team %in% team_selected) |>
+        group_by(team) |>
+        summarize(
+            `Thievery` = sum(grepl(1, as.character(defensive_strategy)), na.rm = FALSE),
+            `Depot Defense` = sum(grepl(2, as.character(defensive_strategy)), na.rm = FALSE),
+            `Neutral Zone Defense` = sum(grepl(3, as.character(defensive_strategy)), na.rm = FALSE),
+            `Ramp Defense` = sum(grepl(4, as.character(defensive_strategy)), na.rm = FALSE),
+            `Robot-Robot Defense` = sum(grepl(5, as.character(defensive_strategy)), na.rm = FALSE),
+        ) |> 
+        pivot_longer(
+            cols = c(
+                `Thievery`, `Depot Defense`, `Neutral Zone Defense`, `Ramp Defense`,`Robot-Robot Defense`)
+            ,names_to = "Defense"
+            ,values_to = "Count"
+        )
+    ggplot(
+        data = data,
+        mapping = aes(y = Count, x = factor(team), color = Defense, fill = Defense),
     ) +
         geom_bar(stat = "identity") +
         theme_bw()
@@ -68,26 +92,25 @@ individual_problems_graph <- function(raw,team_selected) {
 
 individual_cakes_graph <- function(raw,team_selected) {
     data <- raw |>
-        filter(team == team_selected) |>
+        filter(team %in% team_selected) |>
         group_by(team) |>
         summarize(
             tele_cakes_l1 = mean(tele_cakes_l1, na.rm = TRUE), 
             tele_cakes_l2 = mean(tele_cakes_l2, na.rm = TRUE), 
-            tele_cakes_l3 = mean(tele_cakes_l3, na.rm = TRUE),
-            tele_cakes_oven = mean(tele_cakes_oven, na.rm = TRUE),
+            tele_cakes_l3 = mean(tele_cakes_l3, na.rm = TRUE)
         ) |> 
         pivot_longer(cols = c(tele_cakes_l1, tele_cakes_l2, tele_cakes_l3), names_to = "Locations", values_to = "Cakes")
     ggplot(
         data = data,
-        mapping = aes(x = Locations, y = Cakes, color = Locations, fill = Locations),
+        mapping = aes(x = factor(team), y = Cakes, color = Locations, fill = Locations)
     ) +
-        geom_bar(stat = "identity") +
+        geom_bar(stat = "identity") + 
         theme_bw()
 }
 
 individual_intake_graph <- function(raw,team_selected) {
     data <- raw |>
-        filter(team == team_selected) |>
+        filter(team %in% team_selected) |>
         group_by(team) |>
         summarize(
             kitchen_intake = mean(kitchen_intake, na.rm = TRUE), 
@@ -97,19 +120,19 @@ individual_intake_graph <- function(raw,team_selected) {
         pivot_longer(cols = c(kitchen_intake, neutral_intake, source_intake), names_to = "Intake Locations", values_to = "Carrots/Cakes Intaked")
     ggplot(
         data = data,
-        mapping = aes(x = `Intake Locations`, y = `Carrots/Cakes Intaked`, color = `Intake Locations`, fill = `Intake Locations`),
+        mapping = aes(x = factor(team), y = `Carrots/Cakes Intaked`, color = `Intake Locations`, fill = `Intake Locations`),
     ) +
         geom_bar(stat = "identity") +
-        theme_bw() +
-        scale_y_continuous(breaks = seq(0, 50, by = 2))
+        theme_bw()
+        #scale_y_continuous(breaks = seq(0, 50, by = 2))
     
 }
 
 individual_driver_rating_graph <- function(raw,team_selected) {
     data <- raw |>
-        filter(team == team_selected)
+        filter(team %in% team_selected)
     
-    ggplot(data, aes(x = match, y = driver_rating , color = team)) +
+    ggplot(data, aes(x = match, y = driver_rating , color = factor(team), group = team)) +
         geom_line() +
         geom_point() +
         theme_bw() +
@@ -175,7 +198,7 @@ ggplot(data, aes(fill = Phase, x = team, y = Score)) + geom_bar(position = "stac
 
 individual_endgame_carrots_graph <- function(raw,team_selected) {
     data <- raw |>
-        filter(team == team_selected) |>
+        filter(team %in% team_selected) |>
         group_by(team) |>
         summarise(
             parked_carrots = mean(parked_carrots),
@@ -189,7 +212,7 @@ individual_endgame_carrots_graph <- function(raw,team_selected) {
     
     ggplot(
         data = data,
-        mapping = aes(x = Parks, y = Count, color = Parks, fill = Parks),
+        mapping = aes(factor(team), Count, color = Parks, fill = Parks),
     ) +
     geom_bar(stat = "identity") +
     theme_bw()
