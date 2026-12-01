@@ -61,6 +61,12 @@ fluidPage(
         ),
         tabPanel(
             title = "Match",
+            page_sidebar(
+                sidebar = sidebar(
+                    virtualSelectInput("match_selected", label = "Select a Match", choices = NULL)
+                ),
+            )
+            
         ),
         
     
