@@ -1,4 +1,3 @@
-
 #Problems multiple
 #dedfence multiple
 #Defense
@@ -121,13 +120,13 @@ individual_driver_rating_graph <- function(raw,team_selected) {
 
 scouting_times_graph <- function(raw) {
     data <- raw |>
-        group_by(scouter_initials) |>
+        group_by(scout) |>
         summarise(count = n()) |>
-        mutate(scouter_initials = factor(scouter_initials), 
-               scouter_initials = fct_reorder(scouter_initials, desc(count))
+        mutate(scout = factor(scout), 
+               scout = fct_reorder(scout, desc(count))
         )
     
-    ggplot(data, aes(x = scouter_initials, y = count, color = scouter_initials, fill = scouter_initials)) +
+    ggplot(data, aes(x = scout, y = count, color = scout, fill = scout)) +
         geom_bar(stat = "identity") +
         scale_y_continuous(breaks = seq(0, 1000, by = 5)) +
         theme_bw() +
