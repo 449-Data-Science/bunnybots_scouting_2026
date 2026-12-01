@@ -3,7 +3,7 @@
 # Define server logic required to draw a histogram
 function(input, output, session) {
     observe({
-        teams = sort(unique(raw$team))
+        teams = sort(unique(data$team))
         updateVirtualSelect("team_selected", choices = teams)
     })
     
