@@ -65,6 +65,42 @@ fluidPage(
                 sidebar = sidebar(
                     virtualSelectInput("match_selected", label = "Select a Match", choices = NULL)
                 ),
+                layout_columns(
+                    card(
+                        card_header("Carrot Plot"),
+                        plotOutput("match_carrots")
+                    ),
+                    card(
+                        card_header("Cake Plot"),
+                        plotOutput("match_cakes"),
+                    ),
+                ),
+                layout_columns(
+                    card(
+                        card_header("Intake Plot"),
+                        plotOutput("match_intake"),
+                    ),
+                    card(
+                        card_header("Driver Rate Plot"),
+                        plotOutput("match_driver_rating")
+                    )
+                ),
+                layout_columns(
+                    card(
+                        card_header("Problems Plot"),
+                        plotOutput("match_problems"),
+                    ),
+                    card(
+                        card_header("Defense Plot"),
+                        plotOutput("match_defense"),
+                    )
+                ),
+                layout_columns(
+                    card(
+                        card_header("Endgame Pieces"),
+                        plotOutput("endgame_pieces")
+                    )
+                )
             )
             
         ),
@@ -72,7 +108,8 @@ fluidPage(
     
         tabPanel(
             title = "Scouts",
-            plotOutput("scout_times")
+            plotOutput("scout_times"),
+            plotOutput("scout_yap")
         )
         
         

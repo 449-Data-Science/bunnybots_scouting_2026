@@ -3,34 +3,56 @@
 # Define server logic required to draw a histogram
 function(input, output, session) {
     observe({
-        teams = sort(unique(data$team))
+        teams <- sort(unique(data$team))
+        matches <- sort(unique(match_data$match))
+        updateVirtualSelect("match_selected", choices = matches)
         updateVirtualSelect("team_selected", choices = teams)
     })
     
     output$carrots <- renderPlot({
         individual_carrots_graph(data, input$team_selected)
     })
+    
+    output$match_carrots <- renderPlot({
+        match_teams <- match_data|>
+            filter(match = input$match_selected)|>
+            pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
+            pull(team)
+        individual_carrots_graph(data, match_teams)
+    })
+    
     output$cakes <- renderPlot({
         individual_cakes_graph(data, input$team_selected)
     })
+    
     output$problems <- renderPlot({
     individual_problems_graph(data, input$team_selected)
     })
+    
     output$defense <- renderPlot({
         individual_defense_graph(data, input$team_selected)
     })
+    
     output$intake <- renderPlot({
         individual_intake_graph(data, input$team_selected)
     })
+    
     output$driver_rating <- renderPlot({
         individual_driver_rating_graph(data, input$team_selected)
     })
+    
     output$tot_score <- renderPlot({
         total_score(data)
     })
+    
     output$scout_times <- renderPlot({
         scouting_times_graph(data)
     })
+    
+    output$scout_yap <- renderPlot({
+        scouting_yap_graph(data)
+    })
+    
     output$oven_carrots_value <- renderText({
         oven_carrots <- data |> 
             filter(team == input$team_selected) |> 

@@ -1,20 +1,14 @@
-#defence multiple
-#Defense
-#Logo(Make Nico Do This)
+#Logo(Make Nyckoe Do This)
 #Yap per comment(use nchar function)
 #Scouting Streak(Hard to do, procrastinate as long as possible)
 #Individual Comments
-#Make Non general individual tabs do something
 #Predicted Score
-#Oven Scored Carrots
-#Oven Scored Cakes
 #Match Carrots/Cakes
 #Match Auto(IDK what this is, figure it out)
 #Score Boxplots
 #Auto Scoring Locations
-#W/L ratio (Make it work somehow)
 #Endgame carrots/Cakes held
-#make cards work(make nico do this)
+#make oven/points work(make Nyckoe do this)
 
 library(tidyverse)
 library(ggplot2)
@@ -154,6 +148,23 @@ scouting_times_graph <- function(raw) {
         scale_y_continuous(breaks = seq(0, 1000, by = 5)) +
         theme_bw() +
         labs(y = "Count", x = "Scouter Initials")
+    
+}
+
+scouting_yap_graph <- function(raw) {
+    
+    data <- raw |>
+        group_by(scout) |> 
+        summarize(yapping_average = mean(nchar(comments))) |>
+        mutate(scout = factor(scout), 
+               scout = fct_reorder(scout, desc(yapping_average))
+        )
+        
+        ggplot(data, aes(x = scout, y = yapping_average, color = scout, fill = scout)) +
+            geom_bar(stat = "identity") +
+            scale_y_continuous(breaks = seq(0, 1000, by = 5)) +
+            theme_bw() +
+            labs(y = "Count", x = "Scouter Yap Count")
     
 }
 
