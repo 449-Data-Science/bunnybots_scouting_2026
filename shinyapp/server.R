@@ -7,12 +7,12 @@ function(input, output, session) {
         updateVirtualSelect("team_selected", choices = teams)
     })
     
-    #Draws the individual Carrot Graph
+    #Displays the individual Carrot Graph
     output$carrots <- renderPlot({
         individual_carrots_graph(data, input$team_selected)
     })
     
-    #Draws the match Carrot Graph
+    #Displays the match Carrot Graph
     output$match_carrots <- renderPlot({
         match_teams <- match_data|>
             filter(match == input$match_selected)|>
@@ -21,12 +21,12 @@ function(input, output, session) {
         individual_carrots_graph(data, match_teams)
     })
     
-    #Draws the individual Cake Graph
+    #Displays the individual Cake Graph
     output$cakes <- renderPlot({
         individual_cakes_graph(data, input$team_selected)
     })
     
-    #Draws the match Cake Graph
+    #Displays the match Cake Graph
     output$match_cakes <- renderPlot({
         match_teams <- match_data|>
             filter(match == input$match_selected)|>
@@ -35,12 +35,12 @@ function(input, output, session) {
         individual_cakes_graph(data, match_teams)
     })
     
-    #Draws the individual Problems Graph
+    #Displays the individual Problems Graph
     output$problems <- renderPlot({
     individual_problems_graph(data, input$team_selected)
     })
     
-    #Draws the match Problems Graph
+    #Displays the match Problems Graph
     output$match_problems <- renderPlot({
         match_teams <- match_data|>
             filter(match == input$match_selected)|>
@@ -49,12 +49,12 @@ function(input, output, session) {
         individual_problems_graph(data, match_teams)
     })
     
-    #Draws the individual Defense Graph
+    #Displays the individual Defense Graph
     output$defense <- renderPlot({
         individual_defense_graph(data, input$team_selected)
     })
     
-    #Draws the match Defense Graph
+    #Displays the match Defense Graph
     output$match_defense <- renderPlot({
         match_teams <- match_data|>
             filter(match == input$match_selected)|>
@@ -63,12 +63,12 @@ function(input, output, session) {
         individual_defense_graph(data, match_teams)
     })
     
-    #Draws the individual Intake Graph
+    #Displays the individual Intake Graph
     output$intake <- renderPlot({
         individual_intake_graph(data, input$team_selected)
     })
     
-    #Draws the match Intake Graph
+    #Displays the match Intake Graph
     output$match_intake <- renderPlot({
         match_teams <- match_data|>
             filter(match == input$match_selected)|>
@@ -77,12 +77,12 @@ function(input, output, session) {
         individual_intake_graph(data, match_teams)
     })
     
-    #Draws the individual Driver Rating Graph
+    #Displays the individual Driver Rating Graph
     output$driver_rating <- renderPlot({
         individual_driver_rating_graph(data, input$team_selected)
     })
     
-    #Draws the match Driver Rating Graph
+    #Displays the match Driver Rating Graph
     output$match_driver_rating <- renderPlot({
         match_teams <- match_data|>
             filter(match == input$match_selected)|>
@@ -91,12 +91,12 @@ function(input, output, session) {
         individual_driver_rating_graph(data, match_teams)
     })
     
-    #Draws the individual Endgame Pieces Graph
+    #Displays the individual Endgame Pieces Graph
     output$endgame_pieces <- renderPlot({
         individual_endgame_carrots_graph(data, input$team_selected)
     })
     
-    #Draws the match Endgame Pieces Graph
+    #Displays the match Endgame Pieces Graph
     output$match_endgame_pieces <- renderPlot({
         match_teams <- match_data|>
             filter(match == input$match_selected)|>
@@ -105,45 +105,51 @@ function(input, output, session) {
         individual_endgame_carrots_graph(data, match_teams)
     })
     
+    #Displays the Total Score Graph
     output$tot_score <- renderPlot({
         total_score(data)
     })
     
+    #Displays the Data Table
     output$big_df <- renderDT({
         data_table(data)
     })
     
+    #Displays the Scouting Times Graph
     output$scout_times <- renderPlot({
         scouting_times_graph(data)
     })
     
+    #Displays the 
     output$scout_yap <- renderPlot({
         scouting_yap_graph(data)
     })
     
     output$oven_carrots_value <- renderText({
         oven_carrots <- data |> 
-            filter(team == input$team_selected) |>
+            filter(team %in% input$team_selected) |>
             group_by(team) |>
-            summarise(total_oven = round((mean(tele_carrots_oven) + mean(auto_oven)), digits = 1)) |> 
-            pull(total_oven)
+            summarise(total_oven = round((sum(tele_carrots_oven) + sum(auto_oven)), digits = 1)) |> 
+            pull(total_oven) |>
+            sum()
         
         return(oven_carrots)
     })
     
     output$oven_cakes_value <- renderText({
         oven_cakes <- data |> 
-            filter(team == input$team_selected) |> 
-            summarise(total_cake_oven = round(mean(tele_cakes_oven), digits = 1)) |>
-            pull(total_cake_oven)
+            filter(team %in% input$team_selected) |> 
+            summarise(total_cake_oven = round(sum(tele_cakes_oven), digits = 1)) |>
+            pull(total_cake_oven) |>
+            sum()
         
         return(oven_cakes)
     })
     
     output$points_value <- renderText({
         points <- data |> 
-            filter(team == input$team_selected) |>
-            summarise(total_points = round(mean(
+            filter(team %in% input$team_selected) |>
+            summarise(total_points = round(sum(
                     auto_pantry * 4 +
                     auto_oven * 2 + 
                     park * 2 + 
@@ -158,7 +164,8 @@ function(input, output, session) {
                     tele_carrots_oven * 2), digits = 1), 
                     na.rm = TRUE
             ) |>
-            pull(total_points)
+            pull(total_points) |>
+            sum()
         
         return(as.character(points))
     })
