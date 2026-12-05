@@ -1,13 +1,7 @@
 #Logo(Make Nyckoe Do This)
-#Yap per comment(use nchar function)
 #Scouting Streak(Hard to do, procrastinate as long as possible)
 #Individual Comments
-#Predicted Score
-#Match Carrots/Cakes
-#Match Auto(IDK what this is, figure it out)
 #Score Boxplots
-#Auto Scoring Locations
-#Endgame carrots/Cakes held
 #make oven/points work(make Nyckoe do this)
 
 library(tidyverse)
@@ -29,7 +23,8 @@ individual_carrots_graph <- function(raw,team_selected) {
         mapping = aes(x = factor(team), y = Carrots, color = Locations, fill = Locations)
     ) +
     geom_bar(stat = "identity") +
-    theme_bw()
+    theme_bw() + 
+    labs(x = "Team", y = "Carrots")
 }
 
 individual_problems_graph <- function(raw,team_selected) {
@@ -56,7 +51,8 @@ individual_problems_graph <- function(raw,team_selected) {
         mapping = aes(y = Count, x = factor(team), color = Problems, fill = Problems),
     ) +
         geom_bar(stat = "identity") +
-        theme_bw()
+        theme_bw() + 
+        labs(x = "Team" , y = "Count")
 }
 
 individual_defense_graph <- function(raw,team_selected) {
@@ -81,7 +77,8 @@ individual_defense_graph <- function(raw,team_selected) {
         mapping = aes(y = Count, x = factor(team), color = Defense, fill = Defense),
     ) +
         geom_bar(stat = "identity") +
-        theme_bw()
+        theme_bw() + 
+        labs(x = "Team", y = "Strategy")
 }
 
 individual_cakes_graph <- function(raw,team_selected) {
@@ -99,7 +96,8 @@ individual_cakes_graph <- function(raw,team_selected) {
         mapping = aes(x = factor(team), y = Cakes, color = Locations, fill = Locations)
     ) +
         geom_bar(stat = "identity") + 
-        theme_bw()
+        theme_bw() + 
+        labs(x = "Team", y = "Cakes")
 }
 
 individual_intake_graph <- function(raw,team_selected) {
@@ -117,18 +115,19 @@ individual_intake_graph <- function(raw,team_selected) {
         mapping = aes(x = factor(team), y = `Carrots/Cakes Intaked`, color = `Intake Locations`, fill = `Intake Locations`),
     ) +
         geom_bar(stat = "identity") +
-        theme_bw()
-        #scale_y_continuous(breaks = seq(0, 50, by = 2))
-    
+        theme_bw() + 
+        labs(x = "Team", y = "Pieces Intaken")
+
 }
 
 individual_driver_rating_graph <- function(raw,team_selected) {
     data <- raw |>
         filter(team %in% team_selected)
     
-    ggplot(data, aes(x = match, y = driver_rating , color = factor(team), group = team)) +
+    ggplot(data, aes(x = match, y = driver_rating)) +
         geom_line() +
         geom_point() +
+        facet_wrap(data$team) + 
         theme_bw() +
         scale_y_continuous(breaks = unique(match)) +
         coord_cartesian(xlim = c(0, 20), ylim = c(0, 5)) +
@@ -204,7 +203,10 @@ data <- raw |>
                  names_to = "Phase",
                  values_to = "Score"
                  )
-ggplot(data, aes(fill = Phase, x = team, y = Score)) + geom_bar(position = "stack", stat = "identity") + coord_flip()
+ggplot(data, aes(fill = Phase, x = team, y = Score)) +
+    geom_bar(position = "stack", stat = "identity") + 
+    coord_flip() + 
+    labs(x = "Team", y = "Score")
 }
 
 individual_endgame_carrots_graph <- function(raw,team_selected) {
@@ -212,8 +214,8 @@ individual_endgame_carrots_graph <- function(raw,team_selected) {
         filter(team %in% team_selected) |>
         group_by(team) |>
         summarise(
-            parked_carrots = mean(parked_carrots),
-            parked_cakes = mean(parked_cakes)
+            parked_carrots = mean(carrot_haul),
+            parked_cakes = mean(cake_haul)
         ) |>
         pivot_longer(
             cols = c(parked_carrots, parked_cakes),
@@ -226,7 +228,8 @@ individual_endgame_carrots_graph <- function(raw,team_selected) {
         mapping = aes(factor(team), Count, color = Parks, fill = Parks),
     ) +
     geom_bar(stat = "identity") +
-    theme_bw()
+    theme_bw() + 
+    labs(x = "Team", y = "Count")
 }
 
 

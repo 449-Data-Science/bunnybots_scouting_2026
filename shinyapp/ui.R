@@ -98,7 +98,7 @@ fluidPage(
                 layout_columns(
                     card(
                         card_header("Endgame Pieces"),
-                        plotOutput("endgame_pieces")
+                        plotOutput("match_endgame_pieces")
                     )
                 )
             )
