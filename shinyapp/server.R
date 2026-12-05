@@ -110,7 +110,7 @@ function(input, output, session) {
     })
     
     output$big_df <- renderDT({
-        datatable(data)
+        data_table(data)
     })
     
     output$scout_times <- renderPlot({
