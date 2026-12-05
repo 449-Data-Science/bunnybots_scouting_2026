@@ -7,7 +7,8 @@ fluidPage(
         title = "Shiny App",
         tabPanel(
             title = "Main",
-            plotOutput("tot_score")
+            plotOutput("tot_score"),
+            DTOutput("big_df")
         ),
         tabPanel(
             title = "Compare Teams",
@@ -15,7 +16,7 @@ fluidPage(
                 sidebar = sidebar(
                     virtualSelectInput("team_selected", label = "Select a Team", choices = NULL, multiple = TRUE)
                 ),
-                
+                        
                 layout_columns(
                     value_box(title = "Oven Carrots", value = textOutput("oven_carrots_value")),
                     value_box(title = "Oven Cakes", value = textOutput("oven_cakes_value")),

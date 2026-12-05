@@ -109,6 +109,10 @@ function(input, output, session) {
         total_score(data)
     })
     
+    output$big_df <- renderDT({
+        datatable(data)
+    })
+    
     output$scout_times <- renderPlot({
         scouting_times_graph(data)
     })
