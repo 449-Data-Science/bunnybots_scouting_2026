@@ -101,6 +101,9 @@ fluidPage(
                         card_header("Endgame Pieces"),
                         plotOutput("match_endgame_pieces")
                     )
+                ),
+                layout_columns(
+                    DTOutput("big_match_df")
                 )
             )
             

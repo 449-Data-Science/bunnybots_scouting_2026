@@ -18,7 +18,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_carrots_graph(data, match_teams)
+        individual_carrots_graph(data, match_teams,TRUE)
     })
     
     #Displays the individual Cake Graph
@@ -32,7 +32,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_cakes_graph(data, match_teams)
+        individual_cakes_graph(data, match_teams,TRUE)
     })
     
     #Displays the individual Problems Graph
@@ -46,7 +46,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_problems_graph(data, match_teams)
+        individual_problems_graph(data, match_teams,TRUE)
     })
     
     #Displays the individual Defense Graph
@@ -60,7 +60,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_defense_graph(data, match_teams)
+        individual_defense_graph(data, match_teams,TRUE)
     })
     
     #Displays the individual Intake Graph
@@ -74,7 +74,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_intake_graph(data, match_teams)
+        individual_intake_graph(data, match_teams,TRUE)
     })
     
     #Displays the individual Driver Rating Graph
@@ -102,7 +102,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_endgame_carrots_graph(data, match_teams)
+        individual_endgame_carrots_graph(data, match_teams,TRUE)
     })
     
     #Displays the Total Score Graph
@@ -113,6 +113,15 @@ function(input, output, session) {
     #Displays the Data Table
     output$big_df <- renderDT({
         data_table(data)
+        })
+    
+    #Displays the Match Data Table
+    output$big_match_df <- renderDT({
+        match_teams <- match_data|>
+        filter(match == input$match_selected)|>
+        pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
+        pull(team)
+        match_data_table(data,match_teams)
     })
     
     #Displays the Scouting Times Graph

@@ -7,7 +7,7 @@
 library(tidyverse)
 library(ggplot2)
 
-individual_carrots_graph <- function(raw,team_selected) {
+individual_carrots_graph <- function(raw,team_selected,is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -24,10 +24,22 @@ individual_carrots_graph <- function(raw,team_selected) {
     ) +
     geom_bar(stat = "identity") +
     theme_bw() + 
-    labs(x = "Team", y = "Carrots")
+    labs(x = "Team", y = "Carrots") +
+    {if(is_match)
+        theme(
+            axis.text.x = element_text(
+                color = ifelse(
+                    data$team %in% team_selected[1:3],
+                    "red",
+                    "blue"
+                )
+            )
+        )
+        
+    }
 }
 
-individual_problems_graph <- function(raw,team_selected) {
+individual_problems_graph <- function(raw,team_selected,is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -52,10 +64,22 @@ individual_problems_graph <- function(raw,team_selected) {
     ) +
         geom_bar(stat = "identity") +
         theme_bw() + 
-        labs(x = "Team" , y = "Count")
+        labs(x = "Team" , y = "Count") + 
+        {if(is_match)
+            theme(
+                axis.text.x = element_text(
+                    color = ifelse(
+                        data$team %in% team_selected[1:3],
+                        "red",
+                        "blue"
+                    )
+                )
+            )
+            
+        }
 }
 
-individual_defense_graph <- function(raw,team_selected) {
+individual_defense_graph <- function(raw,team_selected,is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -78,10 +102,22 @@ individual_defense_graph <- function(raw,team_selected) {
     ) +
         geom_bar(stat = "identity") +
         theme_bw() + 
-        labs(x = "Team", y = "Strategy")
+        labs(x = "Team", y = "Strategy") +
+        {if(is_match)
+            theme(
+                axis.text.x = element_text(
+                    color = ifelse(
+                        data$team %in% team_selected[1:3],
+                        "red",
+                        "blue"
+                    )
+                )
+            )
+            
+        }
 }
 
-individual_cakes_graph <- function(raw,team_selected) {
+individual_cakes_graph <- function(raw,team_selected,is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -97,10 +133,22 @@ individual_cakes_graph <- function(raw,team_selected) {
     ) +
         geom_bar(stat = "identity") + 
         theme_bw() + 
-        labs(x = "Team", y = "Cakes")
+        labs(x = "Team", y = "Cakes") +
+        {if(is_match)
+            theme(
+                axis.text.x = element_text(
+                    color = ifelse(
+                        data$team %in% team_selected[1:3],
+                        "red",
+                        "blue"
+                    )
+                )
+            )
+            
+        }
 }
 
-individual_intake_graph <- function(raw,team_selected) {
+individual_intake_graph <- function(raw,team_selected,is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -116,11 +164,23 @@ individual_intake_graph <- function(raw,team_selected) {
     ) +
         geom_bar(stat = "identity") +
         theme_bw() + 
-        labs(x = "Team", y = "Pieces Intaken")
+        labs(x = "Team", y = "Pieces Intaken") +
+        {if(is_match)
+            theme(
+                axis.text.x = element_text(
+                    color = ifelse(
+                        data$team %in% team_selected[1:3],
+                        "red",
+                        "blue"
+                    )
+                )
+            )
+            
+        }
 
 }
 
-individual_driver_rating_graph <- function(raw,team_selected) {
+individual_driver_rating_graph <- function(raw,team_selected,is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected)
     
@@ -131,7 +191,19 @@ individual_driver_rating_graph <- function(raw,team_selected) {
         theme_bw() +
         scale_y_continuous(breaks = unique(match)) +
         coord_cartesian(xlim = c(0, 20), ylim = c(0, 5)) +
-        labs(x = "Match", y = "Driver Rating")
+        labs(x = "Match", y = "Driver Rating") +
+        {if(is_match)
+            theme(
+                axis.text.x = element_text(
+                    color = ifelse(
+                        data$team %in% team_selected[1:3],
+                        "red",
+                        "blue"
+                    )
+                )
+            )
+            
+        }
 }
 
 data_table <- function(raw){
@@ -163,8 +235,11 @@ data_table <- function(raw){
             datatable(
         data,
         options = list(
-            pageLength = 300,
-            autoWidth = TRUE
+            #pageLength = 300,
+            scrollX = TRUE,
+            scrollY = 500,
+            pageLength = nrow(data)
+            
         ),
         rownames = FALSE,
         caption = tags$caption(
@@ -172,6 +247,51 @@ data_table <- function(raw){
             "Team Data"
         )
         
+        
+    )
+}
+
+match_data_table <- function(raw, team_selected){
+    data <- raw |>
+        filter(team %in% team_selected)|> 
+        group_by(team) |>
+        summarise(
+            `Auto Pantry` = round(mean(auto_pantry, na.rm = TRUE),2),
+            `Auto Oven` = round(mean(auto_oven, na.rm = TRUE),2),
+            `Auto Cakes` = round(mean(auto_cakes, na.rm = TRUE),2),
+            `Kitchen Intake` = round(mean(kitchen_intake, na.rm = TRUE),2),
+            `Neutral Intake` = round(mean(neutral_intake, na.rm = TRUE),2),
+            `Source Intake` = round(mean(source_intake, na.rm = TRUE),2),
+            `Tele Carrots l1` = round(mean(tele_carrots_l1, na.rm = TRUE),2),
+            `Tele Carrots l2` = round(mean(tele_carrots_l2, na.rm = TRUE),2),
+            `Tele Carrots l3` = round(mean(tele_carrots_l3, na.rm = TRUE),2),
+            `Tele Carrots Oven` = round(mean(tele_carrots_oven, na.rm = TRUE),2),
+            `Carrot Haul` = round(mean(carrot_haul, na.rm = TRUE),2),
+            `Tele Cakes l1` = round(mean(tele_cakes_l1, na.rm = TRUE),2),
+            `Tele Cakes l2` = round(mean(tele_cakes_l2, na.rm = TRUE),2),
+            `Tele Cakes l3` = round(mean(tele_cakes_l3, na.rm = TRUE),2),
+            `Tele Cakes Oven` = round(mean(tele_cakes_oven, na.rm = TRUE),2),
+            `Cake Haul` = round(mean(cake_haul, na.rm = TRUE),2),
+            `Defensive Rating` = round(mean(defensive_rating, na.rm = TRUE),2),
+            `Scoring Effectiveness` = round(mean(scoring_effectiveness, na.rm = TRUE),2),
+            `Driver Rating` = round(mean(driver_rating, na.rm = TRUE),2),
+            `Taxi` = round(mean(taxi, na.rm = TRUE),2),
+            `Park` = round(mean(taxi, na.rm = TRUE),2),
+        )
+    datatable(
+        data,
+        options = list(
+            scrollX = TRUE,
+            scrollY = ncol(data)*13.5 ,
+            pageLength = nrow(data)
+            
+        ),
+        rownames = FALSE,
+        caption = tags$caption(
+            style = "caption-side: top; text-align: left; color: pink; font-size
+            : 350%; font-weight: bold;","Match Data Table"
+        )
+            
         
     )
 }
