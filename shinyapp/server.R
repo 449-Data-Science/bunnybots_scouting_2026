@@ -102,7 +102,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_endgame_carrots_graph(data, match_teams,TRUE)
+        individual_endgame_carrots_graph(data, match_teams)
     })
     
     #Displays the Total Score Graph
