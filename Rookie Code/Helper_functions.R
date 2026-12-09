@@ -7,7 +7,9 @@
 library(tidyverse)
 library(ggplot2)
 
-individual_carrots_graph <- function(raw,team_selected,is_match=FALSE) {
+individual_carrots_graph <- function(
+        raw, team_selected, r_alliance, b_alliance, is_match=FALSE
+) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -16,11 +18,15 @@ individual_carrots_graph <- function(raw,team_selected,is_match=FALSE) {
             tele_carrots_l2 = mean(tele_carrots_l2, na.rm = TRUE), 
             tele_carrots_l3 = mean(tele_carrots_l3, na.rm = TRUE)
         ) |> 
-        pivot_longer(cols = c(tele_carrots_l1, tele_carrots_l2, tele_carrots_l3), names_to = "Locations", values_to = "Carrots")
+        pivot_longer(
+            cols = c(tele_carrots_l1, tele_carrots_l2, tele_carrots_l3),
+            names_to = "Locations",
+            values_to = "Carrots"
+            )
     
     ggplot(
         data = data,
-        mapping = aes(x = factor(team), y = Carrots, color = Locations, fill = Locations)
+        mapping = aes(x = factor(team, levels = c(r_alliance, b_alliance)), y = Carrots, color = Locations, fill = Locations)
     ) +
     geom_bar(stat = "identity") +
     theme_bw() + 
@@ -28,11 +34,7 @@ individual_carrots_graph <- function(raw,team_selected,is_match=FALSE) {
     {if(is_match)
         theme(
             axis.text.x = element_text(
-                color = ifelse(
-                    data$team %in% team_selected[1:3],
-                    "red",
-                    "blue"
-                )
+                color = ifelse((team_selected[1:3] %in% data$team),"red","blue")
             )
         )
         
