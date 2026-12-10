@@ -60,7 +60,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_defense_graph(data, match_teams,match_teams[1:3], match_teams[4:6],TRUE)
+        individual_defense_graph(data, match_teams, match_teams[1:3], match_teams[4:6],TRUE)
     })
     
     #Displays the individual Intake Graph
@@ -79,7 +79,7 @@ function(input, output, session) {
     
     #Displays the individual Driver Rating Graph
     output$driver_rating <- renderPlot({
-        individual_driver_rating_graph(data, input$team_selected)
+        individual_driver_rating_graph(data, input$team_selected, )
     })
     
     #Displays the match Driver Rating Graph
@@ -88,7 +88,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_driver_rating_graph(data, match_teams)
+        individual_driver_rating_graph(data, match_teams, match_teams[1:3], match_teams[4:6],TRUE)
     })
     
     #Displays the individual Endgame Pieces Graph
@@ -102,7 +102,7 @@ function(input, output, session) {
             filter(match == input$match_selected)|>
             pivot_longer(cols = c(R1, R2, R3, B1, B2, B3), names_to = "robot", values_to = "team")|>
             pull(team)
-        individual_endgame_carrots_graph(data, match_teams)
+        individual_endgame_carrots_graph(data, match_teams,match_teams[1:3], match_teams[4:6],TRUE)
     })
     
     #Displays the Total Score Graph
