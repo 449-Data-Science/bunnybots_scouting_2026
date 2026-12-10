@@ -7,9 +7,7 @@
 library(tidyverse)
 library(ggplot2)
 
-individual_carrots_graph <- function(
-        raw, team_selected, r_alliance, b_alliance, is_match=FALSE
-) {
+individual_carrots_graph <- function(raw, team_selected, r_alliance=c(), b_alliance=c(), is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -32,16 +30,16 @@ individual_carrots_graph <- function(
     theme_bw() + 
     labs(x = "Team", y = "Carrots") +
     {if(is_match)
-        theme(
+          theme(
             axis.text.x = element_text(
-                color = ifelse((team_selected[1:3] %in% data$team),"red","blue")
+                color = ifelse((data$team %in% b_alliance),"red","blue")
             )
         )
         
     }
 }
 
-individual_problems_graph <- function(raw,team_selected,is_match=FALSE) {
+individual_problems_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -62,7 +60,7 @@ individual_problems_graph <- function(raw,team_selected,is_match=FALSE) {
                 )
     ggplot(
         data = data,
-        mapping = aes(y = Count, x = factor(team), color = Problems, fill = Problems),
+        mapping = aes(y = Count, x = factor(team, levels = c(r_alliance, b_alliance)), color = Problems, fill = Problems),
     ) +
         geom_bar(stat = "identity") +
         theme_bw() + 
@@ -71,7 +69,7 @@ individual_problems_graph <- function(raw,team_selected,is_match=FALSE) {
             theme(
                 axis.text.x = element_text(
                     color = ifelse(
-                        data$team %in% team_selected[1:3],
+                        data$team %in% b_alliance,
                         "red",
                         "blue"
                     )
@@ -81,7 +79,7 @@ individual_problems_graph <- function(raw,team_selected,is_match=FALSE) {
         }
 }
 
-individual_defense_graph <- function(raw,team_selected,is_match=FALSE) {
+individual_defense_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -100,7 +98,7 @@ individual_defense_graph <- function(raw,team_selected,is_match=FALSE) {
         )
     ggplot(
         data = data,
-        mapping = aes(y = Count, x = factor(team), color = Defense, fill = Defense),
+        mapping = aes(y = Count, x = factor(team, levels = c(r_alliance, b_alliance)), color = Defense, fill = Defense),
     ) +
         geom_bar(stat = "identity") +
         theme_bw() + 
@@ -109,7 +107,7 @@ individual_defense_graph <- function(raw,team_selected,is_match=FALSE) {
             theme(
                 axis.text.x = element_text(
                     color = ifelse(
-                        data$team %in% team_selected[1:3],
+                        data$team %in% b_alliance,
                         "red",
                         "blue"
                     )
@@ -119,7 +117,7 @@ individual_defense_graph <- function(raw,team_selected,is_match=FALSE) {
         }
 }
 
-individual_cakes_graph <- function(raw,team_selected,is_match=FALSE) {
+individual_cakes_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -131,7 +129,7 @@ individual_cakes_graph <- function(raw,team_selected,is_match=FALSE) {
         pivot_longer(cols = c(tele_cakes_l1, tele_cakes_l2, tele_cakes_l3), names_to = "Locations", values_to = "Cakes")
     ggplot(
         data = data,
-        mapping = aes(x = factor(team), y = Cakes, color = Locations, fill = Locations)
+        mapping = aes(x = factor(team, levels = c(r_alliance, b_alliance)), y = Cakes, color = Locations, fill = Locations)
     ) +
         geom_bar(stat = "identity") + 
         theme_bw() + 
@@ -140,7 +138,7 @@ individual_cakes_graph <- function(raw,team_selected,is_match=FALSE) {
             theme(
                 axis.text.x = element_text(
                     color = ifelse(
-                        data$team %in% team_selected[1:3],
+                        data$team %in% b_alliance,
                         "red",
                         "blue"
                     )
@@ -150,7 +148,7 @@ individual_cakes_graph <- function(raw,team_selected,is_match=FALSE) {
         }
 }
 
-individual_intake_graph <- function(raw,team_selected,is_match=FALSE) {
+individual_intake_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected) |>
         group_by(team) |>
@@ -162,7 +160,7 @@ individual_intake_graph <- function(raw,team_selected,is_match=FALSE) {
         pivot_longer(cols = c(kitchen_intake, neutral_intake, source_intake), names_to = "Intake Locations", values_to = "Carrots/Cakes Intaked")
     ggplot(
         data = data,
-        mapping = aes(x = factor(team), y = `Carrots/Cakes Intaked`, color = `Intake Locations`, fill = `Intake Locations`),
+        mapping = aes(x = factor(team, levels = c(r_alliance, b_alliance)), y = `Carrots/Cakes Intaked`, color = `Intake Locations`, fill = `Intake Locations`),
     ) +
         geom_bar(stat = "identity") +
         theme_bw() + 
@@ -171,7 +169,7 @@ individual_intake_graph <- function(raw,team_selected,is_match=FALSE) {
             theme(
                 axis.text.x = element_text(
                     color = ifelse(
-                        data$team %in% team_selected[1:3],
+                        data$team %in% b_alliance,
                         "red",
                         "blue"
                     )
@@ -182,7 +180,7 @@ individual_intake_graph <- function(raw,team_selected,is_match=FALSE) {
 
 }
 
-individual_driver_rating_graph <- function(raw,team_selected,is_match=FALSE) {
+individual_driver_rating_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
     data <- raw |>
         filter(team %in% team_selected)
     
@@ -198,7 +196,7 @@ individual_driver_rating_graph <- function(raw,team_selected,is_match=FALSE) {
             theme(
                 axis.text.x = element_text(
                     color = ifelse(
-                        data$team %in% team_selected[1:3],
+                        data$team %in% b_alliance,
                         "red",
                         "blue"
                     )
