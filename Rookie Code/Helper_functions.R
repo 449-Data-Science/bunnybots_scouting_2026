@@ -333,6 +333,51 @@ match_data_table <- function(raw, team_selected){
     )
 }
 
+individual_data_table <- function(raw, team_selected){
+    data <- raw |>
+        filter(team %in% team_selected)|> 
+        group_by(team) |>
+        summarise(
+            `Auto Pantry` = round(mean(auto_pantry, na.rm = TRUE),2),
+            `Auto Oven` = round(mean(auto_oven, na.rm = TRUE),2),
+            `Auto Cakes` = round(mean(auto_cakes, na.rm = TRUE),2),
+            `Kitchen Intake` = round(mean(kitchen_intake, na.rm = TRUE),2),
+            `Neutral Intake` = round(mean(neutral_intake, na.rm = TRUE),2),
+            `Source Intake` = round(mean(source_intake, na.rm = TRUE),2),
+            `Tele Carrots l1` = round(mean(tele_carrots_l1, na.rm = TRUE),2),
+            `Tele Carrots l2` = round(mean(tele_carrots_l2, na.rm = TRUE),2),
+            `Tele Carrots l3` = round(mean(tele_carrots_l3, na.rm = TRUE),2),
+            `Tele Carrots Oven` = round(mean(tele_carrots_oven, na.rm = TRUE),2),
+            `Carrot Haul` = round(mean(carrot_haul, na.rm = TRUE),2),
+            `Tele Cakes l1` = round(mean(tele_cakes_l1, na.rm = TRUE),2),
+            `Tele Cakes l2` = round(mean(tele_cakes_l2, na.rm = TRUE),2),
+            `Tele Cakes l3` = round(mean(tele_cakes_l3, na.rm = TRUE),2),
+            `Tele Cakes Oven` = round(mean(tele_cakes_oven, na.rm = TRUE),2),
+            `Cake Haul` = round(mean(cake_haul, na.rm = TRUE),2),
+            `Defensive Rating` = round(mean(defensive_rating, na.rm = TRUE),2),
+            `Scoring Effectiveness` = round(mean(scoring_effectiveness, na.rm = TRUE),2),
+            `Driver Rating` = round(mean(driver_rating, na.rm = TRUE),2),
+            `Taxi` = round(mean(taxi, na.rm = TRUE),2),
+            `Park` = round(mean(taxi, na.rm = TRUE),2),
+        )
+    datatable(
+        data,
+        options = list(
+            scrollX = TRUE,
+            scrollY = ncol(data)*13.5,
+            pageLength = nrow(data)
+            
+        ),
+        rownames = FALSE,
+        caption = tags$caption(
+            style = "caption-side: top; text-align: left; color: pink; font-size
+            : 350%; font-weight: bold;","Individual Data Table"
+        )
+        
+        
+    )
+}
+
 scouting_times_graph <- function(raw) {
     data <- raw |>
         group_by(scout) |>

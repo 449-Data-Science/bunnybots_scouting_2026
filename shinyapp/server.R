@@ -115,6 +115,11 @@ function(input, output, session) {
         data_table(data)
         })
     
+    #Displays the Individual Data Table
+    output$big_individual_df <- renderDT({
+        individual_data_table(data,input$team_selected)
+    })
+    
     #Displays the Match Data Table
     output$big_match_df <- renderDT({
         match_teams <- match_data|>

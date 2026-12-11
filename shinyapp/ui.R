@@ -57,6 +57,11 @@ fluidPage(
                         card_header("Endgame Pieces"),
                         plotOutput("endgame_pieces")
                     )
+                ),
+                layout_columns(
+                    #card(
+                    DTOutput("big_individual_df")
+                    #)
                 )
             )
         ),
