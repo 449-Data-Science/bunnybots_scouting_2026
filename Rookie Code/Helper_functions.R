@@ -14,12 +14,12 @@ individual_carrots_graph <- function(raw, team_selected, r_alliance=c(), b_allia
         filter(team %in% team_selected) |>
         group_by(team) |>
         summarize(
-            tele_carrots_l1 = mean(tele_carrots_l1, na.rm = TRUE), 
-            tele_carrots_l2 = mean(tele_carrots_l2, na.rm = TRUE), 
-            tele_carrots_l3 = mean(tele_carrots_l3, na.rm = TRUE)
+            `Level 1 Carrots` = mean(tele_carrots_l1, na.rm = TRUE), 
+            `Level 2 Carrots` = mean(tele_carrots_l2, na.rm = TRUE), 
+            `Level 3 Carrots` = mean(tele_carrots_l3, na.rm = TRUE)
         ) |> 
         pivot_longer(
-            cols = c(tele_carrots_l1, tele_carrots_l2, tele_carrots_l3),
+            cols = c(`Level 1 Carrots`, `Level 2 Carrots`, `Level 3 Carrots`),
             names_to = "Locations",
             values_to = "Carrots"
             )
@@ -37,8 +37,60 @@ individual_carrots_graph <- function(raw, team_selected, r_alliance=c(), b_allia
                 color = label_colors
             )
         )
+    else
+        theme(
+            axis.text.x = element_text(
+                color = "#a7000a"
+           ),
+           axis.text.y = element_text(
+               color = "#a7000a"
+           )
+       )
         
     }
+}
+
+individual_cakes_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
+    team_levels <- if (is_match) c(r_alliance, b_alliance) else unique(data$team)
+    label_colors <- ifelse(team_levels %in% r_alliance, "red", "blue")
+    data <- raw |>
+        filter(team %in% team_selected) |>
+        group_by(team) |>
+        summarize(
+            `Level 1 Cakes` = mean(tele_cakes_l1, na.rm = TRUE), 
+            `Level 2 Cakes` = mean(tele_cakes_l2, na.rm = TRUE), 
+            `Level 3 Cakes` = mean(tele_cakes_l3, na.rm = TRUE)
+        ) |> 
+        pivot_longer(cols = c(`Level 1 Cakes`, `Level 2 Cakes`, `Level 3 Cakes`), names_to = "Locations", values_to = "Cakes")
+    ggplot(
+        data = data,
+        mapping = aes(
+            x = factor(team, levels = team_levels),
+            y = Cakes,
+            color = Locations,
+            fill = Locations
+        )
+    ) +
+        geom_bar(stat = "identity") + 
+        theme_bw() + 
+        labs(x = "Team", y = "Cakes") +
+        {if(is_match)
+            theme(
+                axis.text.x = element_text(
+                    color = label_colors
+                )
+            )
+            else
+                theme(
+                    axis.text.x = element_text(
+                        color = "#a7000a"
+                    ),
+                    axis.text.y = element_text(
+                        color = "#a7000a"
+                    )
+                )
+            
+        }
 }
 
 individual_problems_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
@@ -73,6 +125,15 @@ individual_problems_graph <- function(raw,team_selected,r_alliance=c(), b_allian
             theme(
                 axis.text.x = element_text(
                     color = label_colors
+                )
+            )
+        else
+            theme(
+                axis.text.x = element_text(
+                    color = "#a7000a"
+                ),
+                axis.text.y = element_text(
+                    color = "#a7000a"
                 )
             )
             
@@ -111,38 +172,13 @@ individual_defense_graph <- function(raw,team_selected,r_alliance=c(), b_allianc
                     color = label_colors
                 )
             )
-            
-        }
-}
-
-individual_cakes_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
-    team_levels <- if (is_match) c(r_alliance, b_alliance) else unique(data$team)
-    label_colors <- ifelse(team_levels %in% r_alliance, "red", "blue")
-    data <- raw |>
-        filter(team %in% team_selected) |>
-        group_by(team) |>
-        summarize(
-            tele_cakes_l1 = mean(tele_cakes_l1, na.rm = TRUE), 
-            tele_cakes_l2 = mean(tele_cakes_l2, na.rm = TRUE), 
-            tele_cakes_l3 = mean(tele_cakes_l3, na.rm = TRUE)
-        ) |> 
-        pivot_longer(cols = c(tele_cakes_l1, tele_cakes_l2, tele_cakes_l3), names_to = "Locations", values_to = "Cakes")
-    ggplot(
-        data = data,
-        mapping = aes(
-            x = factor(team, levels = team_levels),
-            y = Cakes,
-            color = Locations,
-            fill = Locations
-            )
-    ) +
-        geom_bar(stat = "identity") + 
-        theme_bw() + 
-        labs(x = "Team", y = "Cakes") +
-        {if(is_match)
+        else
             theme(
                 axis.text.x = element_text(
-                    color = label_colors
+                    color = "#a7000a"
+                ),
+                axis.text.y = element_text(
+                    color = "#a7000a"
                 )
             )
             
@@ -156,11 +192,11 @@ individual_intake_graph <- function(raw,team_selected,r_alliance=c(), b_alliance
         filter(team %in% team_selected) |>
         group_by(team) |>
         summarize(
-            kitchen_intake = mean(kitchen_intake, na.rm = TRUE), 
-            neutral_intake = mean(neutral_intake, na.rm = TRUE), 
-            source_intake = mean(source_intake, na.rm = TRUE)
+            `Kitchen Intake` = mean(kitchen_intake, na.rm = TRUE), 
+            `Neutral Intake` = mean(neutral_intake, na.rm = TRUE), 
+            `Source Intake` = mean(source_intake, na.rm = TRUE)
         ) |> 
-        pivot_longer(cols = c(kitchen_intake, neutral_intake, source_intake), names_to = "Intake Locations", values_to = "Carrots/Cakes Intaked")
+        pivot_longer(cols = c(`Kitchen Intake`, `Neutral Intake`, `Source Intake`), names_to = "Intake Locations", values_to = "Carrots/Cakes Intaked")
     ggplot(
         data = data,
         mapping = aes(x = factor(team, levels = team_levels), y = `Carrots/Cakes Intaked`, color = `Intake Locations`, fill = `Intake Locations`),
@@ -174,6 +210,15 @@ individual_intake_graph <- function(raw,team_selected,r_alliance=c(), b_alliance
                     color = label_colors
                 )
             )
+        else
+            theme(
+                axis.text.x = element_text(
+                    color = "#a7000a"
+                ),
+                axis.text.y = element_text(
+                    color = "#a7000a"
+                )
+            )
             
         }
 
@@ -184,7 +229,7 @@ individual_driver_rating_graph <- function(raw, team_selected,r_alliance=c(), b_
         filter(team %in% team_selected)
     
     team_levels <- if (is_match) c(r_alliance, b_alliance) else unique(data$team)
-    label_colors <- ifelse(team_levels %in% r_alliance, "red", "blue")
+    label_colors <- ifelse(team_levels %in% b_alliance, "blue", ifelse(is_match,"red","#a7000a"))
     
     ggplot(data, aes(x = match, y = driver_rating, color = factor(team, levels = team_levels))) +
         geom_line() +
@@ -195,7 +240,7 @@ individual_driver_rating_graph <- function(raw, team_selected,r_alliance=c(), b_
         coord_cartesian(xlim = c(0, 20), ylim = c(0, 5)) +
         scale_color_manual(values = label_colors) +
         labs(x = "Match", y = "Driver Rating") +
-        theme(legend.position = "bottom")
+        theme(legend.position = "none")
 }
 
 data_table <- function(raw){
@@ -360,7 +405,8 @@ data <- raw |>
 ggplot(data, aes(fill = Phase, x = team, y = Score)) +
     geom_bar(position = "stack", stat = "identity") + 
     coord_flip() + 
-    labs(x = "Team", y = "Score")
+    labs(x = "Team", y = "Score") +
+    theme_bw()
 }
 
 individual_endgame_carrots_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=c(), is_match=FALSE) {
@@ -370,11 +416,11 @@ individual_endgame_carrots_graph <- function(raw,team_selected,r_alliance=c(), b
         filter(team %in% team_selected) |>
         group_by(team) |>
         summarise(
-            parked_carrots = mean(carrot_haul),
-            parked_cakes = mean(cake_haul)
+            `Parked Carrots` = mean(carrot_haul),
+            `Parked Cakes` = mean(cake_haul)
         ) |>
         pivot_longer(
-            cols = c(parked_carrots, parked_cakes),
+            cols = c(`Parked Carrots`, `Parked Cakes`),
             names_to = "Parks",
             values_to = "Count"
         )
@@ -390,6 +436,15 @@ individual_endgame_carrots_graph <- function(raw,team_selected,r_alliance=c(), b
             theme(
                 axis.text.x = element_text(
                     color = label_colors
+                )
+            )
+        else
+            theme(
+                axis.text.x = element_text(
+                color = "#a7000a"
+                ),
+                axis.text.y = element_text(
+                    color = "#a7000a"
                 )
             )
             
