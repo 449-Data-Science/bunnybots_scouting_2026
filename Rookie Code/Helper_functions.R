@@ -364,7 +364,6 @@ individual_data_table <- function(raw, team_selected){
         data,
         options = list(
             scrollX = TRUE,
-            scrollY = ncol(data)*13.5,
             pageLength = nrow(data)
             
         ),

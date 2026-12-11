@@ -59,9 +59,10 @@ fluidPage(
                     )
                 ),
                 layout_columns(
-                    #card(
-                    DTOutput("big_individual_df")
-                    #)
+                    card(
+                        card_body(fillable = FALSE),
+                        DTOutput("big_individual_df")
+                    )
                 )
             )
         ),
