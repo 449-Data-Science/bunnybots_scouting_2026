@@ -1,7 +1,7 @@
 library(tidyverse)
 
 url <- "https://blair-robot-449.shinyapps.io/the_bunnybots_alliance/api/matches/qualification?format=csv"
-scout_path <- "data/test_data.csv"
+scout_path <- "data/scout_data.csv"
 output_path <- "data/data.csv"
 
 tba_raw <- read.csv(url)

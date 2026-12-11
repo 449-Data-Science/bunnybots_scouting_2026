@@ -234,9 +234,9 @@ individual_driver_rating_graph <- function(raw, team_selected,r_alliance=c(), b_
     ggplot(data, aes(x = match, y = driver_rating, color = factor(team, levels = team_levels))) +
         geom_line() +
         geom_point() +
-        facet_wrap(data$team) + 
+        facet_wrap(factor(data$team, levels = team_levels)) + 
         theme_bw() +
-        scale_y_continuous(breaks = unique(match)) +
+        scale_y_continuous(breaks = unique(data$match)) +
         coord_cartesian(xlim = c(0, 20), ylim = c(0, 5)) +
         scale_color_manual(values = label_colors) +
         labs(x = "Match", y = "Driver Rating") +
