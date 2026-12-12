@@ -139,31 +139,32 @@ function(input, output, session) {
         scouting_yap_graph(data)
     })
     
+    
     output$oven_carrots_value <- renderText({
         oven_carrots <- data |> 
             filter(team %in% input$team_selected) |>
             group_by(team) |>
-            summarise(total_oven = round((sum(tele_carrots_oven) + sum(auto_oven)), digits = 1)) |> 
-            pull(total_oven) |>
-            sum()
+            summarise(total_oven = round((mean(tele_carrots_oven) + mean(auto_oven)), digits = 1)) |> 
+            pull(total_oven)
         
-        return(oven_carrots)
+        return(paste(oven_carrots, collapse = ", "))
     })
     
     output$oven_cakes_value <- renderText({
         oven_cakes <- data |> 
             filter(team %in% input$team_selected) |> 
-            summarise(total_cake_oven = round(sum(tele_cakes_oven), digits = 1)) |>
-            pull(total_cake_oven) |>
-            sum()
+            group_by(team) |>
+            summarise(total_cake_oven = round(mean(tele_cakes_oven), digits = 1)) |>
+            pull(total_cake_oven) 
         
-        return(oven_cakes)
+        return(paste(oven_cakes, collapse = ", "))
     })
     
     output$points_value <- renderText({
         points <- data |> 
             filter(team %in% input$team_selected) |>
-            summarise(total_points = round(sum(
+            group_by(team) |>
+            summarise(total_points = round(mean(
                     auto_pantry * 4 +
                     auto_oven * 2 + 
                     park * 2 + 
@@ -178,10 +179,9 @@ function(input, output, session) {
                     tele_carrots_oven * 2), digits = 1), 
                     na.rm = TRUE
             ) |>
-            pull(total_points) |>
-            sum()
+            pull(total_points)
         
-        return(as.character(points))
+        return(paste(as.character(points), collapse = ", "))
     })
     
     
