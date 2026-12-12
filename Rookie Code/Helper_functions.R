@@ -22,7 +22,16 @@ individual_carrots_graph <- function(raw, team_selected, r_alliance=c(), b_allia
             cols = c(`Level 1 Carrots`, `Level 2 Carrots`, `Level 3 Carrots`),
             names_to = "Locations",
             values_to = "Carrots"
-            )
+            ) |>
+        mutate(
+            Locations = factor(
+                Locations, 
+                levels = c(
+                    "Level 3 Carrots", 
+                    "Level 2 Carrots", 
+                    "Level 1 Carrots")
+                )
+        )
     
     ggplot(
         data = data,
@@ -61,7 +70,24 @@ individual_cakes_graph <- function(raw,team_selected,r_alliance=c(), b_alliance=
             `Level 2 Cakes` = mean(tele_cakes_l2, na.rm = TRUE), 
             `Level 3 Cakes` = mean(tele_cakes_l3, na.rm = TRUE)
         ) |> 
-        pivot_longer(cols = c(`Level 1 Cakes`, `Level 2 Cakes`, `Level 3 Cakes`), names_to = "Locations", values_to = "Cakes")
+        pivot_longer(
+            cols = c(
+                `Level 1 Cakes`, 
+                `Level 2 Cakes`, 
+                `Level 3 Cakes`
+                ), 
+            names_to = "Locations", 
+            values_to = "Cakes"
+        ) |>
+        mutate(
+            Locations = factor(
+                Locations, 
+                levels = c(
+                    "Level 3 Cakes", 
+                    "Level 2 Cakes", 
+                    "Level 1 Cakes")
+            )
+        )
     ggplot(
         data = data,
         mapping = aes(
