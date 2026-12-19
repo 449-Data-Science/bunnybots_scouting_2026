@@ -36,3 +36,4 @@ combined <- scout_data |>
     rename(team = team.x)
 
 write_csv(combined, file = output_path)
+

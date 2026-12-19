@@ -408,12 +408,12 @@ scouting_times_graph <- function(raw) {
         group_by(scout) |>
         summarise(count = n()) |>
         mutate(scout = factor(scout), 
-               scout = fct_reorder(scout, desc(count))
+               scount = fct_reorder(scout, desc(count))
         )
     
     ggplot(data, aes(x = scout, y = count, color = scout, fill = scout)) +
         geom_bar(stat = "identity") +
-        scale_y_continuous(breaks = seq(0, 1000, by = 5)) +
+      #  scale_y_continuous(breaks = seq(0, 1000, by = 5)) +
         theme_bw() +
         labs(y = "Count", x = "Scouter Initials")
     
